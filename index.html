@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Us 💖</title>
+<style>
+  :root {
+    --orbit: 200px;      /* distance of hearts from center */
+    --photo: 220px;      /* size of the center photo */
+    --heart: 46px;       /* size of each heart */
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    font-family: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+    overflow: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1, #84fab0, #8fd3f4);
+    background-size: 400% 400%;
+    animation: bg 18s ease infinite;
+  }
+
+  @keyframes bg {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ---------- floating background hearts ---------- */
+  .bg-heart {
+    position: fixed;
+    bottom: -60px;
+    font-size: 28px;
+    opacity: 0.55;
+    animation: float linear infinite;
+    pointer-events: none;
+    user-select: none;
+  }
+  @keyframes float {
+    to { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ---------- the orbit system ---------- */
+  .scene {
+    position: relative;
+    width: calc(var(--orbit) * 2 + var(--heart));
+    height: calc(var(--orbit) * 2 + var(--heart));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* center photo */
+  .photo {
+    width: var(--photo);
+    height: var(--photo);
+    border-radius: 50%;
+    border: 8px solid #fff;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    background: #ffd1dc url("photo.jpg") center 20%/cover no-repeat;
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+    animation: pulse 2.6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.05); }
+  }
+
+  /* rotating ring that carries the hearts */
+  .ring {
+    position: absolute;
+    inset: 0;
+    animation: spin 14s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* each heart sits on the ring; positioning only (no animation here) */
+  .orbit-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--heart);
+    height: var(--heart);
+    margin: calc(var(--heart) / -2) 0 0 calc(var(--heart) / -2);
+  }
+  /* counter-rotate so each heart stays upright while the ring spins */
+  .counter { width: 100%; height: 100%; animation: counter-spin 14s linear infinite; }
+  @keyframes counter-spin { to { transform: rotate(-360deg); } }
+
+  /* CSS heart shape */
+  .shape {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-45deg);
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
+  }
+  .shape, .shape::before, .shape::after { background: var(--c); }
+  .shape::before, .shape::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+  .shape::before { top: -50%; left: 0; }
+  .shape::after  { left: 50%; top: 0; }
+
+  /* heartbeat */
+  .orbit-heart .shape { animation: beat 1.3s ease-in-out infinite; }
+  @keyframes beat {
+    0%, 100% { transform: rotate(-45deg) scale(1); }
+    50%      { transform: rotate(-45deg) scale(1.18); }
+  }
+
+  /* caption */
+  .caption {
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    z-index: 2;
+  }
+  .caption h1 { font-size: clamp(28px, 6vw, 52px); letter-spacing: 1px; }
+  .caption p  { font-size: clamp(14px, 3vw, 20px); margin-top: 8px; opacity: 0.95; }
+
+  @media (max-width: 520px) {
+    :root { --orbit: 130px; --photo: 150px; --heart: 36px; }
+    body { gap: 30px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="scene">
+    <div class="ring">
+      <!-- 5 hearts, 72° apart, 5 different colors -->
+      <div class="orbit-heart" style="transform-origin: center; rotate: 0deg;">
+        <div style="transform: translateX(var(--orbit));"><div class="shape" style="--c:#ff4d6d;"></div></div>
+      </div>
+    </div>
+    <div class="photo">
+    </div>
+  </div>
+
+  <div class="caption">
+    <h1>You &amp; Me 💞</h1>
+    <p>cheesy love forever</p>
+  </div>
+
+  <script>
+    // ----- build the 5 orbiting hearts -----
+    const colors = ["#ff4d6d", "#ff922b", "#ffd43b", "#51cf66", "#5c7cfa"]; // red, orange, yellow, green, blue
+    const ring = document.querySelector(".ring");
+    ring.innerHTML = "";
+    colors.forEach((c, i) => {
+      const angle = (360 / colors.length) * i;
+      const holder = document.createElement("div");
+      holder.className = "orbit-heart";
+      // position each heart around the circle (static — not overridden by animation)
+      holder.style.transform = `rotate(${angle}deg) translateY(calc(var(--orbit) * -1))`;
+
+      const counter = document.createElement("div");
+      counter.className = "counter";
+
+      // static tilt cancels this heart's positioning angle so it sits upright
+      const tilt = document.createElement("div");
+      tilt.style.transform = `rotate(${-angle}deg)`;
+      tilt.style.width = "100%";
+      tilt.style.height = "100%";
+
+      const shape = document.createElement("div");
+      shape.className = "shape";
+      shape.style.setProperty("--c", c);
+      shape.style.animationDelay = (i * 0.18) + "s";
+
+      tilt.appendChild(shape);
+      counter.appendChild(tilt);
+      holder.appendChild(counter);
+      ring.appendChild(holder);
+    });
+
+    // ----- floating background hearts -----
+    const emojis = ["❤️","🧡","💛","💚","💙","💜","💖","💕"];
+    for (let i = 0; i < 18; i++) {
+      const h = document.createElement("div");
+      h.className = "bg-heart";
+      h.textContent = emojis[i % emojis.length];
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = (18 + Math.random() * 30) + "px";
+      h.style.animationDuration = (8 + Math.random() * 10) + "s";
+      h.style.animationDelay = (Math.random() * 12) + "s";
+      document.body.appendChild(h);
+    }
+  </script>
+</body>
+</html>
