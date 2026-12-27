@@ -67,7 +67,7 @@
     border-radius: 50%;
     border: 8px solid #fff;
     box-shadow: 0 12px 40px rgba(0,0,0,0.25);
-    background: #ffd1dc url("photo.jpg") center 20%/cover no-repeat;
+    background: #ffd1dc center 20%/cover no-repeat;
     position: relative;
     overflow: hidden;
     z-index: 2;
@@ -140,70 +140,179 @@
     :root { --orbit: 130px; --photo: 150px; --heart: 36px; }
     body { gap: 30px; }
   }
+/* Memories: same rainbow orbit, with interactive hearts. */
+:root{--orbit: min(35vw,200px);--photo:clamp(132px,34vw,220px);--heart:clamp(33px,8vw,46px)}
+html,body{height:auto;min-height:100%;overflow-x:hidden}
+body{min-height:100vh;min-height:100svh;gap:22px;padding:34px 12px;overflow-y:auto}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #a63c79;outline-offset:4px}
+.scene{width:calc(2 * var(--orbit) + 98px);height:calc(2 * var(--orbit) + 102px);max-width:100%;flex:none}
+.photo{background-image:none}
+.ring{animation-duration:24s;z-index:3}
+.counter{animation-duration:24s}
+.ring:hover,.scene:focus-within .ring,.scene.paused .ring,.ring:hover .counter,.scene:focus-within .counter,.scene.paused .counter{animation-play-state:paused}
+.orbit-heart{width:var(--heart);height:var(--heart)}
+.heart-button{position:relative;width:var(--heart);height:var(--heart);display:block;border:0;background:transparent;color:#572747;padding:0;overflow:visible}
+.heart-button:after{content:"";position:absolute;inset:-18px; border-radius:50%}
+.heart-button .shape{pointer-events:none}
+.heart-label{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);width:106px;text-align:center;font-weight:800;font-size:13px;line-height:1.15;color:#562643;text-shadow:0 1px 2px #fff,0 1px 5px #fff;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.caption{margin-top:8px}
+.home-actions{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:2}
+.pill{border:1px solid #ffffffa0;border-radius:100px;background:#ffffffb5;color:#713058;padding:10px 16px;font-weight:700;box-shadow:0 3px 10px #8b477a12}
+.pill:hover{background:white}
+.small{font-size:13px;padding:8px 12px}
+.status{font-size:12px;color:#63334d;text-align:center;max-width:420px;line-height:1.4;z-index:2}
+.dialog{color:#633249;background:#fff5fa;border:1px solid white;border-radius:26px;width:min(690px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;margin:auto;box-shadow:0 20px 80px #5c23505c;overflow:auto}
+.dialog::backdrop{background:#4d234d65;backdrop-filter:blur(6px)}
+.dialog-head{position:sticky;top:0;background:#fff5faed;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px;border-bottom:1px solid #f5d6e2}
+.dialog-head h2{font-size:22px;overflow-wrap:anywhere;margin:0}
+.close{border:0;background:#f8dbe9;color:#723452;border-radius:50%;width:40px;height:40px;flex:none;font-size:24px}
+.panel{padding:20px 22px 26px;display:grid;gap:20px}
+.edit-name{display:flex;align-items:end;gap:8px}
+label{font-weight:bold}
+.edit-name label{flex:1;min-width:0;display:grid;gap:7px}
+input[type=text],textarea,select{width:100%;padding:12px;border:1px solid #e8bdd1;border-radius:12px;background:white;color:#633249;min-width:0}
+textarea{resize:vertical;min-height:88px}
+.primary{border:0;background:#e64d87;color:white;padding:12px 17px;border-radius:14px;font-weight:800}
+.primary:hover{background:#ca3972}
+.secondary{border:1px solid #edc5db;background:#fff;color:#963c6e;padding:10px 14px;border-radius:14px;font-weight:700}
+.upload{display:grid;place-items:center;border:2px dashed #eca9ca;border-radius:20px;padding:20px;background:#ffedf6;text-align:center;color:#943d70;cursor:pointer;gap:5px}
+.upload input{position:absolute;width:1px;height:1px;opacity:0}
+.upload:focus-within{outline:3px solid #a63c79}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.thumb{position:relative;border:0;background:#ffe2ee;border-radius:14px;overflow:hidden;aspect-ratio:1;display:block;padding:0}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb span{position:absolute;right:7px;bottom:7px;background:#fffdf7df;color:#7b3659;padding:4px 7px;border-radius:20px;font-size:12px;font-weight:700}
+.empty{padding:28px 0;text-align:center;color:#a06382;font-size:15px;grid-column:1/-1}
+.photo-view{width:100%;max-height:55vh;object-fit:contain;background:#f7dbe9;border-radius:18px}
+.photo-toolbar,.nav,.comment-form .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.comment-form{display:grid;gap:10px}
+.comment-form select{width:auto;max-width:160px}
+.comment{border:1px solid #f2d6e2;background:white;border-radius:16px;padding:12px 15px;display:grid;gap:6px;overflow-wrap:anywhere}
+.comment time{font-size:12px;color:#976c83}
+.comment p{white-space:pre-wrap;line-height:1.5}
+.comment .row{display:flex;align-items:center;gap:8px}
+.comment .row strong{color:#bb477b}
+.comment small{color:#976c83}
+.danger{color:#a22256;background:transparent;border:none;text-decoration:underline;padding:10px}
+.nav{justify-content:center}
+.notice{font-size:13px;color:#8e5a75;line-height:1.4}
+.message{color:#a22256;min-height:1em;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:520px){body{gap:16px;padding:24px 10px}.scene{width:100%;height:calc(2 * var(--orbit) + 100px)}.heart-label{width:92px;font-size:12px}.dialog-head{padding:14px 16px}.panel{padding:16px;gap:16px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.caption h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+body {min-height:100vh;min-height:100svh;justify-content:center}
+#private-app{display:flex;flex-direction:column;align-items:center;gap:20px;width:100%;position:relative;z-index:1}
+.login-card{width:min(410px,100%);background:#fff5fae8;border:2px solid #fff9;border-radius:32px;box-shadow:0 20px 70px #8b477a38;padding:30px 24px;text-align:center;position:relative;z-index:3;display:grid;gap:18px;color:#783758}
+.login-card h1{font-size:32px;margin:0}
+.login-card .big-heart{font-size:70px;animation:pulse 2.6s ease-in-out infinite}
+.login-card form{display:grid;text-align:left;gap:12px}
+.login-card label{display:grid;gap:6px}
+.login-card input{width:100%;border:1px solid #e8bdd1;border-radius:12px;background:#fff;padding:12px;color:#633249}
+.login-card p{line-height:1.4}
+.login-card .link-button{border:0;background:transparent;color:#a63c79;text-decoration:underline;font-weight:700;padding:8px}
+#cover-photo{display:grid;place-items:center;font-size:60px}
+#who{color:#633249;font-size:14px;font-weight:800}
+.cover-upload{position:relative;cursor:pointer}.cover-upload input{position:absolute;opacity:0;width:1px;height:1px}
+@media (max-width:520px){#private-app{gap:14px}.login-card{padding:24px 18px}}
 </style>
 </head>
 <body>
-
-  <div class="scene">
-    <div class="ring">
-      <!-- 5 hearts, 72° apart, 5 different colors -->
-      <div class="orbit-heart" style="transform-origin: center; rotate: 0deg;">
-        <div style="transform: translateX(var(--orbit));"><div class="shape" style="--c:#ff4d6d;"></div></div>
-      </div>
-    </div>
-    <div class="photo">
-    </div>
+<section class="login-card" id="login">
+<div aria-hidden="true" class="big-heart">💌</div><h1>You &amp; Me 💞</h1><p>cheesy love forever<br>Our little world, just for us.</p>
+<form id="login-form"><label>Username<input id="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="tina or tony" required></label><label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Our little secret" required></label><button id="sign-in" class="primary">Unlock our memories 💗</button></form>
+<p class="message" id="login-message" role="status"></p></section>
+<section class="login-card" id="password-reset" hidden><div class="big-heart">💌</div><h1>Our little secret</h1><form id="reset-form"><label>New password<input id="new-password" required minlength="12" type="password" autocomplete="new-password"></label><button class="primary">Save new password 💕</button></form><button class="link-button" id="cancel-reset">Cancel</button><p id="reset-message" role="status" class="message"></p></section><main id="private-app" hidden><span id="who"></span><div class="scene" id="scene">
+  <div class="ring" id="ring"></div>
+  <div class="photo" id="cover-photo" role="img" aria-label="Our private photo">💝</div>
+</div>
+<div class="caption"><h1>You &amp; Me 💞</h1><p>cheesy love forever</p></div>
+<div class="home-actions">
+  <button class="pill" id="new-memory">+ New heart 💗</button>
+  <button class="pill small" id="pause" aria-pressed="false">⏸ Pause hearts</button>
+</div>
+<div class="nav" id="pages" hidden>
+  <button class="pill small" id="prev-page">‹</button><span id="page-count"></span><button class="pill small" id="next-page">›</button>
+</div>
+<div class="home-actions"><label class="pill small cover-upload">📷 Change our photo<input id="cover-input" type="file" accept="image/*"></label><button class="pill small" id="refresh">Refresh 💕</button><button class="pill small" id="change-password">Change password</button><button class="pill small" id="sign-out">Sign out</button></div>
+<p class="status" id="status" role="status">Our private memories 💕</p>
+</main><dialog class="dialog" id="album">
+  <div class="dialog-head"><h2 id="album-title">Our memory 💗</h2><button class="close" id="close-album" aria-label="Close album">×</button></div>
+  <div class="panel" id="album-panel">
+    <form id="rename" class="edit-name"><label>Event name<input type="text" id="event-name" maxlength="80" required></label><button class="primary">Save</button></form>
+    <label class="upload">📷 Add our photos<span style="font-size:12px;font-weight:normal">Choose one or more pictures</span><input id="photo-input" type="file" accept="image/*" multiple></label>
+    <div class="message" id="album-message" role="status"></div>
+    <div class="gallery" id="gallery"></div>
+    <button class="danger" id="delete-event">Remove this heart</button>
   </div>
-
-  <div class="caption">
-    <h1>You &amp; Me 💞</h1>
-    <p>cheesy love forever</p>
+  <div class="panel" id="photo-panel" hidden>
+    <div class="photo-toolbar"><button class="secondary" id="back-gallery">‹ All photos</button><button class="danger" id="delete-photo">Remove photo</button></div>
+    <img class="photo-view" id="large-photo" alt="Our memory">
+    <div class="nav"><button class="secondary" id="prev-photo">‹ Previous</button><span id="photo-count"></span><button class="secondary" id="next-photo">Next ›</button></div>
+    <h3>Little love notes 💌</h3>
+    <div id="comments" style="display:grid;gap:10px"></div>
+    <form id="comment-form" class="comment-form">
+      <div>Posting as <strong id="author-name"></strong></div>
+      <label for="comment">Comment</label><textarea id="comment" required maxlength="1000" placeholder="Tell our little story…"></textarea>
+      <button class="primary" id="post-comment">Send love note 💘</button><button type="button" class="secondary" id="cancel-edit" hidden>Cancel edit</button>
+    </form><div class="message" id="photo-message" role="status"></div>
   </div>
+</dialog>
 
-  <script>
-    // ----- build the 5 orbiting hearts -----
-    const colors = ["#ff4d6d", "#ff922b", "#ffd43b", "#51cf66", "#5c7cfa"]; // red, orange, yellow, green, blue
-    const ring = document.querySelector(".ring");
-    ring.innerHTML = "";
-    colors.forEach((c, i) => {
-      const angle = (360 / colors.length) * i;
-      const holder = document.createElement("div");
-      holder.className = "orbit-heart";
-      // position each heart around the circle (static — not overridden by animation)
-      holder.style.transform = `rotate(${angle}deg) translateY(calc(var(--orbit) * -1))`;
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>window.MEMORY_CONFIG={url:"https://zzbtvbqafclwnceghrpf.supabase.co",key:"sb_publishable_xEPuGgAJJhz5P4Cf6di-Lg_UxGLsIsI"};</script>
+<script>
+const $=id=>document.getElementById(id);
+const colors=["#ff4d6d","#ff922b","#ffd43b","#51cf66","#5c7cfa","#bf7bea"];
+const bucket="our-private-memories";
+const config=window.MEMORY_CONFIG||{};
+function loginEmail(value){const name=value.trim().toLowerCase();if(name!=="tina"&&name!=="tony")throw Error("Incorrect username or password");return name+"@our-page.example"}
+let client=null,identity=null,events=[],names=new Map(),page=0,active=null,current=null,editing=null,busy=false,version=0,loading=false,signature="";
+const imageCache=new Map();
+const event=()=>events.find(e=>e.id===active);
+const photo=()=>event()?.photos.find(p=>p.id===current);
+const node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
+const result=async promise=>{const {data,error}=await promise;if(error)throw error;return data};
+function alertMessage(text){const target=$("album").open?($("photo-panel").hidden?$("album-message"):$("photo-message")):$("status");target.textContent=text}
+function clearImages(){for(const url of imageCache.values())URL.revokeObjectURL(url);imageCache.clear();$("cover-photo").style.backgroundImage="";$("large-photo").removeAttribute("src");delete $("large-photo").dataset.path}
+function lock(message){version++;identity=null;events=[];signature="";names.clear();clearImages();if($("album").open)$("album").close();$("ring").replaceChildren();$("gallery").replaceChildren();$("comments").replaceChildren();$("comment").value="";$("event-name").value="";$("private-app").hidden=true;$("password-reset").hidden=true;$("login").hidden=false;$("password").value="";$("login-message").textContent=message||""}
+function sessionCheck(){if(!identity)throw Error("Please sign in again.")}
+async function withBusy(fn){if(busy)return;busy=true;const v=version;try{sessionCheck();await fn();if(version===v)await refresh() }catch(e){if(version===v)alertMessage(e.message||"Could not save. Please try again.")}finally{busy=false}}
+async function refresh(){if(!identity||loading)return;loading=true;const v=version;try{const [es,ps,cs,ms]=await Promise.all([result(client.from("memory_events").select("*").order("created_at")),result(client.from("memory_photos").select("*").order("created_at")),result(client.from("memory_comments").select("*").order("created_at")),result(client.rpc("memory_member_names"))]);if(v!==version||!identity)return;const nextSignature=JSON.stringify([es,ps,cs,ms]);if(nextSignature===signature)return;signature=nextSignature;names=new Map(ms.map(m=>[m.user_id,m.display_name]));events=es.map(e=>({...e,photos:ps.filter(p=>p.event_id===e.id).map(p=>({...p,comments:cs.filter(c=>c.photo_id===p.id)}))}));renderRing();if($("album").open){if(!event())$("album").close();else if(current&&photo())renderPhoto(false);else{current=null;renderAlbum()}}$("status").textContent="Saved in our private cloud 💕"}catch(e){if(v===version)alertMessage("Couldn't refresh: "+e.message)}finally{loading=false}}
+async function getImage(path){if(imageCache.has(path))return imageCache.get(path);const v=version;const blob=await result(client.storage.from(bucket).download(path));if(v!==version||!identity)throw Error("Session ended");if(imageCache.has(path))return imageCache.get(path);const url=URL.createObjectURL(blob);imageCache.set(path,url);return url}
+async function loadCover(){const v=version;try{const url=await getImage("cover.jpg");if(v===version){$("cover-photo").style.backgroundImage='url("'+url+'")';$("cover-photo").textContent=""}}catch{if(v===version)$("cover-photo").textContent="💝"}}
+async function setImg(img,p){try{const url=await getImage(p.path);if(img.isConnected&&img.dataset.path===p.path&&identity)img.src=url}catch{if(img.isConnected)img.alt="Couldn't load photo"}}
+function renderRing(){const ring=$("ring");ring.replaceChildren();const count=Math.max(1,Math.ceil(events.length/5));page=Math.min(page,count-1);const list=events.slice(page*5,page*5+5);list.forEach((e,i)=>{const angle=i*360/list.length;const holder=node("div","orbit-heart");holder.style.transform="rotate("+angle+"deg) translateY(calc(var(--orbit) * -1))";const counter=node("div","counter");const tilt=node("div");tilt.style.transform="rotate("+(-angle)+"deg)";const b=node("button","heart-button");b.setAttribute("aria-label","Open "+e.name);const s=node("div","shape");s.style.setProperty("--c",e.color);s.style.animationDelay=i*.18+"s";b.append(s,node("span","heart-label",e.name));b.onclick=()=>openAlbum(e.id);tilt.append(b);counter.append(tilt);holder.append(counter);ring.append(holder)});$("pages").hidden=count<2;$("page-count").textContent=(page+1)+" / "+count;$("prev-page").disabled=page===0;$("next-page").disabled=page===count-1}
+function openAlbum(id){active=id;current=null;editing=null;$("album-message").textContent="";$("album").showModal();$("scene").classList.add("paused");renderAlbum()}
+function renderAlbum(){const e=event();if(!e)return;$("album-title").textContent=e.name+" 💗";if(document.activeElement!==$("event-name"))$("event-name").value=e.name;$("album-panel").hidden=false;$("photo-panel").hidden=true;const g=$("gallery");g.replaceChildren();if(!e.photos.length)g.append(node("p","empty","No photos yet. Let's make some memories! 💞"));e.photos.forEach((p,i)=>{const b=node("button","thumb");b.setAttribute("aria-label","View photo "+(i+1));const img=node("img");img.alt="Memory photo "+(i+1);img.dataset.path=p.path;b.append(img,node("span",null,"💬 "+p.comments.length));b.onclick=()=>{current=p.id;editing=null;renderPhoto(true)};g.append(b);setImg(img,p)})}
+function renderPhoto(reset=true){const p=photo(),e=event();if(!p||!e){renderAlbum();return}$("album-panel").hidden=true;$("photo-panel").hidden=false;if(reset){$("photo-message").textContent="";$("comment").value="";$("post-comment").textContent="Send love note 💘";$("cancel-edit").hidden=true;editing=null}const img=$("large-photo");if(img.dataset.path!==p.path){img.removeAttribute("src");img.dataset.path=p.path;setImg(img,p)}const index=e.photos.indexOf(p);$("photo-count").textContent=(index+1)+" / "+e.photos.length;$("prev-photo").disabled=index===0;$("next-photo").disabled=index===e.photos.length-1;$("author-name").textContent=identity.display_name==="Tina"?"🌸 Tina":"💙 Tony";const list=$("comments");list.replaceChildren();if(!p.comments.length)list.append(node("p","notice","Be the first to leave a little love note."));p.comments.forEach(c=>{const card=node("article","comment"),row=node("div","row");const author=names.get(c.author_id)||"Member";row.append(node("strong",null,(author==="Tina"?"🌸 ":"💙 ")+author),node("time",null,new Date(c.created_at).toLocaleString()));card.append(row,node("p",null,c.text));if(c.author_id===identity.user_id){const actions=node("div","row");const edit=node("button","secondary small","Edit");edit.onclick=()=>{editing=c.id;$("comment").value=c.text;$("post-comment").textContent="Save edit 💘";$("cancel-edit").hidden=false;$("comment").focus()};const del=node("button","danger","Delete");del.onclick=()=>{if(confirm("Remove your love note?"))withBusy(()=>result(client.from("memory_comments").delete().eq("id",c.id)))};actions.append(edit,del);card.append(actions)}list.append(card)})}
+function compress(file){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{try{const scale=Math.min(1,1600/Math.max(img.width,img.height));const cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(img.width*scale));cv.height=Math.max(1,Math.round(img.height*scale));const ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0,cv.width,cv.height);cv.toBlob(blob=>blob?resolve(blob):reject(Error("Unable to compress image")),"image/jpeg",.88)}catch(e){reject(e)}finally{URL.revokeObjectURL(url)}};img.onerror=()=>{URL.revokeObjectURL(url);reject(Error("Couldn't open "+file.name))};img.src=url})}
+async function removeFiles(paths){if(!paths.length)return;try{await result(client.storage.from(bucket).remove(paths));for(const path of paths){if(imageCache.has(path))URL.revokeObjectURL(imageCache.get(path));imageCache.delete(path)}}catch(e){alertMessage("The album record was removed, but some private files need cleanup: "+e.message)}}
+$("new-memory").onclick=()=>withBusy(async()=>{const e=await result(client.from("memory_events").insert({name:"New memory",color:colors[events.length%colors.length]}).select().single());await refresh();page=Math.floor((events.length-1)/5);renderRing();openAlbum(e.id);$("event-name").focus();$("event-name").select()});
+$("pause").onclick=()=>{const paused=$("pause").getAttribute("aria-pressed")!=="true";$("pause").setAttribute("aria-pressed",String(paused));$("pause").textContent=paused?"▶ Play hearts":"⏸ Pause hearts";$("scene").classList.toggle("paused",paused)};
+$("prev-page").onclick=()=>{if(page>0){page--;renderRing()}};$("next-page").onclick=()=>{if((page+1)*5<events.length){page++;renderRing()}};
+$("close-album").onclick=()=>$("album").close();$("album").addEventListener("close",()=>{active=null;current=null;editing=null;$("scene").classList.toggle("paused",$("pause").getAttribute("aria-pressed")==="true");renderRing()});
+$("rename").onsubmit=e=>{e.preventDefault();const name=$("event-name").value.trim(),id=active;if(name&&id)withBusy(()=>result(client.from("memory_events").update({name}).eq("id",id)))};
+$("photo-input").onchange=e=>{const files=[...e.target.files],id=active;e.target.value="";if(!files.length||!id)return;withBusy(async()=>{for(const f of files){const blob=await compress(f),path=id+"/"+crypto.randomUUID()+".jpg";await result(client.storage.from(bucket).upload(path,blob,{contentType:"image/jpeg"}));try{await result(client.from("memory_photos").insert({event_id:id,path}))}catch(err){await removeFiles([path]);throw err}}})};
+$("cover-input").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;withBusy(async()=>{const blob=await compress(f);await result(client.storage.from(bucket).upload("cover.jpg",blob,{upsert:true,contentType:"image/jpeg"}));if(imageCache.has("cover.jpg"))URL.revokeObjectURL(imageCache.get("cover.jpg"));imageCache.delete("cover.jpg");await loadCover()})};
+$("delete-event").onclick=()=>{const e=event();if(e&&confirm("Remove this heart and all its photos and comments?"))withBusy(async()=>{await result(client.from("memory_events").delete().eq("id",e.id));await removeFiles(e.photos.map(p=>p.path));$("album").close()})};
+$("delete-photo").onclick=()=>{const p=photo();if(p&&confirm("Remove this photo and its comments?"))withBusy(async()=>{await result(client.from("memory_photos").delete().eq("id",p.id));await removeFiles([p.path]);current=null;editing=null})};
+$("back-gallery").onclick=()=>{current=null;editing=null;renderAlbum()};
+function movePhoto(offset){const e=event(),i=e.photos.findIndex(p=>p.id===current)+offset;if(e.photos[i]){current=e.photos[i].id;renderPhoto(true)}}$("prev-photo").onclick=()=>movePhoto(-1);$("next-photo").onclick=()=>movePhoto(1);
+$("comment-form").onsubmit=e=>{e.preventDefault();const text=$("comment").value.trim(),p=photo();if(!p||!text)return;const id=editing;withBusy(async()=>{if(id)await result(client.from("memory_comments").update({text}).eq("id",id));else await result(client.from("memory_comments").insert({photo_id:p.id,text}));editing=null;$("comment").value="";$("post-comment").textContent="Send love note 💘";$("cancel-edit").hidden=true})};$("cancel-edit").onclick=()=>renderPhoto(true);
+$("refresh").onclick=async()=>{if(imageCache.has("cover.jpg"))URL.revokeObjectURL(imageCache.get("cover.jpg"));imageCache.delete("cover.jpg");await refresh();await loadCover()};
+async function enter(){const {data:{user},error}=await client.auth.getUser();if(error||!user){lock();return}const row=await result(client.from("memory_members").select("user_id,display_name").eq("user_id",user.id).maybeSingle());if(!row){await client.auth.signOut();lock("This little world is just for Tina & Tony.");return}identity=row;$("who").textContent="Hi, "+row.display_name+" 💞";$("login").hidden=true;$("private-app").hidden=false;$("password").value="";await refresh();await loadCover()}
+$("login-form").onsubmit=async e=>{e.preventDefault();if(!client)return;$("sign-in").disabled=true;$("login-message").textContent="Unlocking our little world…";try{await result(client.auth.signInWithPassword({email:loginEmail($("username").value),password:$("password").value}));await enter()}catch{lock("Unable to sign in. Check your username and password.")}finally{$("sign-in").disabled=false}};
+$("sign-out").onclick=async()=>{try{await result(client.auth.signOut({scope:"local"}));lock("See you, love! 💕")}catch(e){alertMessage("Unable to sign out. Please retry.")}};
+function showPassword(){ $("login").hidden=true;$("private-app").hidden=true;$("password-reset").hidden=false;$("new-password").value=""}
+$("change-password").onclick=showPassword;
+$("reset-form").onsubmit=async e=>{e.preventDefault();try{await result(client.auth.updateUser({password:$("new-password").value}));$("password-reset").hidden=true;await enter()}catch(err){$("reset-message").textContent=err.message}};
+$("cancel-reset").onclick=async()=>{$("password-reset").hidden=true;try{await enter()}catch{lock("Please sign in again.")}};
+const emojis=["❤️","🧡","💛","💚","💙","💜","💖","💕"];for(let i=0;i<18;i++){const h=node("div","bg-heart",emojis[i%emojis.length]);h.setAttribute("aria-hidden","true");h.style.left=Math.random()*100+"vw";h.style.fontSize=18+Math.random()*30+"px";h.style.animationDuration=8+Math.random()*10+"s";h.style.animationDelay=Math.random()*12+"s";document.body.append(h)}
+(async()=>{if(!config.url||!config.key||!window.supabase){$("sign-in").disabled=true;$("login-message").textContent="Private space is not configured yet.";return}try{client=window.supabase.createClient(config.url,config.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});let recovery=false;client.auth.onAuthStateChange((type)=>{if(type==="PASSWORD_RECOVERY"){recovery=true;showPassword()}else if(type==="SIGNED_OUT"){ $("password-reset").hidden=true;lock()}});const {data:{session}}=await client.auth.getSession();if(session&&!recovery)await enter()}catch(e){lock("Unable to connect to our private space.")}})();
+window.addEventListener("focus",()=>{if(identity&&!busy&&$("password-reset").hidden)refresh()});
+setInterval(()=>{if(identity&&!busy&&!document.hidden&&$("password-reset").hidden)refresh()},20000);
 
-      const counter = document.createElement("div");
-      counter.className = "counter";
-
-      // static tilt cancels this heart's positioning angle so it sits upright
-      const tilt = document.createElement("div");
-      tilt.style.transform = `rotate(${-angle}deg)`;
-      tilt.style.width = "100%";
-      tilt.style.height = "100%";
-
-      const shape = document.createElement("div");
-      shape.className = "shape";
-      shape.style.setProperty("--c", c);
-      shape.style.animationDelay = (i * 0.18) + "s";
-
-      tilt.appendChild(shape);
-      counter.appendChild(tilt);
-      holder.appendChild(counter);
-      ring.appendChild(holder);
-    });
-
-    // ----- floating background hearts -----
-    const emojis = ["❤️","🧡","💛","💚","💙","💜","💖","💕"];
-    for (let i = 0; i < 18; i++) {
-      const h = document.createElement("div");
-      h.className = "bg-heart";
-      h.textContent = emojis[i % emojis.length];
-      h.style.left = Math.random() * 100 + "vw";
-      h.style.fontSize = (18 + Math.random() * 30) + "px";
-      h.style.animationDuration = (8 + Math.random() * 10) + "s";
-      h.style.animationDelay = (Math.random() * 12) + "s";
-      document.body.appendChild(h);
-    }
-  </script>
-</body>
-</html>
+</script>
+</body></html>
