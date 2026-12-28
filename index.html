@@ -217,6 +217,16 @@ body {min-height:100vh;min-height:100svh;justify-content:center}
 #who{color:#633249;font-size:14px;font-weight:800}
 .cover-upload{position:relative;cursor:pointer}.cover-upload input{position:absolute;opacity:0;width:1px;height:1px}
 @media (max-width:520px){#private-app{gap:14px}.login-card{padding:24px 18px}}
+/* A little double-tap love surprise, just on the private homepage. */
+body:has(#private-app:not([hidden])){touch-action:manipulation}
+.love-pop{position:fixed;z-index:50;pointer-events:none;user-select:none;will-change:transform,opacity}
+.love-spark{left:var(--x);top:var(--y);font-size:var(--size);filter:drop-shadow(0 3px 6px #c44e7880);animation:love-explode 1.75s cubic-bezier(.13,.7,.23,1) both}
+@keyframes love-explode{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}12%{opacity:1}70%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(.35);opacity:0}}
+.love-wave{left:var(--x);top:var(--y);width:66px;height:66px;border:3px solid #fff7;border-radius:50%;box-shadow:0 0 22px #ff8ec8,inset 0 0 16px #ffeaf6;animation:love-wave 1.1s ease-out both}
+@keyframes love-wave{0%{transform:translate(-50%,-50%) scale(.15);opacity:1}100%{transform:translate(-50%,-50%) scale(4.8);opacity:0}}
+.love-message{left:var(--mx);top:var(--my);max-width:calc(100vw - 30px);width:max-content;padding:9px 17px;border:2px solid #fff9;background:#fff5faed;border-radius:30px;text-align:center;font-size:clamp(17px,4vw,23px);font-weight:900;color:#bb3777;box-shadow:0 7px 25px #b1377b36;text-shadow:0 1px #fff;animation:love-note 2.3s ease-in-out both}
+@keyframes love-note{0%{transform:translate(-50%,-50%) scale(.5);opacity:0}15%{transform:translate(-50%,-70%) scale(1.08);opacity:1}30%,77%{transform:translate(-50%,-90%) scale(1);opacity:1}100%{transform:translate(-50%,-125%) scale(.9);opacity:0}}
+@media(prefers-reduced-motion:reduce){.love-spark,.love-wave{display:none}.love-message{transform:translate(-50%,-50%);opacity:1}}
 </style>
 </head>
 <body>
@@ -322,6 +332,16 @@ $("reset-form").onsubmit=async e=>{e.preventDefault();try{await result(client.au
 $("cancel-reset").onclick=async()=>{$("password-reset").hidden=true;try{await enter()}catch{lock("Please sign in again.")}};
 const emojis=["❤️","🧡","💛","💚","💙","💜","💖","💕"];for(let i=0;i<18;i++){const h=node("div","bg-heart",emojis[i%emojis.length]);h.setAttribute("aria-hidden","true");h.style.left=Math.random()*100+"vw";h.style.fontSize=18+Math.random()*30+"px";h.style.animationDuration=8+Math.random()*10+"s";h.style.animationDelay=Math.random()*12+"s";document.body.append(h)}
 (async()=>{if(!config.url||!config.key||!window.supabase){$("sign-in").disabled=true;$("login-message").textContent="Private space is not configured yet.";return}try{client=window.supabase.createClient(config.url,config.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});let recovery=false;client.auth.onAuthStateChange((type)=>{if(type==="PASSWORD_RECOVERY"){recovery=true;showPassword()}else if(type==="SIGNED_OUT"){ $("password-reset").hidden=true;lock()}});const {data:{session}}=await client.auth.getSession();if(session&&!recovery)await enter()}catch(e){lock("Unable to connect to our private space.")}})();
+// Double-click with a mouse, or two quick taps on a phone.
+const cheesyNotes=["You + Me = Forever 💞","You're my favorite human 💖","Mwah! 💋","Love you to the moon 🌙","Tina & Tony foreverrrr 💘","A thousand kisses for you! 😘","Our little universe ✨","You're my happy place 💕","XOXO 💌","Still crushing on you 🥰"];
+const loveParticles=["💖","💕","❤️","💗","💘","💝","✨","⭐","🌸","💋","🩷","🧡","💜"];
+let lastLove=0,lastTouch=null,touchStart=null;
+function blankHome(target){return !!identity&&!$("private-app").hidden&&$("login").hidden&&$("password-reset").hidden&&!$("album").open&&target instanceof Element&&!target.closest('button,a,input,label,textarea,select,dialog,.photo,.caption,.heart-button,.login-card,[contenteditable],#who,#status,#pages')}
+function loveBurst(x,y){const now=performance.now();if(now-lastLove<450)return;lastLove=now;const pops=document.querySelectorAll(".love-pop");if(pops.length>60)pops.forEach(p=>p.remove());const add=(cls,txt)=>{const p=node("span","love-pop "+cls,txt);p.setAttribute("aria-hidden","true");p.style.setProperty("--x",x+"px");p.style.setProperty("--y",y+"px");document.body.append(p);setTimeout(()=>p.remove(),2400);return p};add("love-wave","");for(let i=0;i<28;i++){const a=i*Math.PI*2/28+(Math.random()-.5)*.28,r=60+Math.random()*145,p=add("love-spark",loveParticles[i%loveParticles.length]);p.style.setProperty("--dx",Math.cos(a)*r+"px");p.style.setProperty("--dy",Math.sin(a)*r-20+"px");p.style.setProperty("--rot",(Math.random()*220-110)+"deg");p.style.setProperty("--size",(17+Math.random()*19)+"px");p.style.animationDelay=(Math.random()*.07)+"s"}const m=add("love-message",cheesyNotes[Math.floor(Math.random()*cheesyNotes.length)]);m.style.setProperty("--mx",Math.max(Math.min(130,innerWidth/2),Math.min(innerWidth-Math.min(130,innerWidth/2),x))+"px");m.style.setProperty("--my",Math.max(100,Math.min(innerHeight-24,y))+"px")}
+document.addEventListener("dblclick",e=>{if(blankHome(e.target)){e.preventDefault();loveBurst(e.clientX,e.clientY)}});
+document.addEventListener("pointerdown",e=>{touchStart=e.pointerType==="touch"&&e.isPrimary&&blankHome(e.target)?{id:e.pointerId,x:e.clientX,y:e.clientY}:null});
+document.addEventListener("pointercancel",()=>{touchStart=null;lastTouch=null});
+document.addEventListener("pointerup",e=>{if(e.pointerType!=="touch"||!e.isPrimary)return;const s=touchStart;touchStart=null;if(!s||s.id!==e.pointerId||!blankHome(e.target)||Math.hypot(e.clientX-s.x,e.clientY-s.y)>24){lastTouch=null;return}const t=performance.now();if(lastTouch&&t-lastTouch.t<360&&Math.hypot(e.clientX-lastTouch.x,e.clientY-lastTouch.y)<48){lastTouch=null;loveBurst(e.clientX,e.clientY)}else lastTouch={t,x:e.clientX,y:e.clientY}});
 window.addEventListener("focus",()=>{if(identity&&!busy&&$("password-reset").hidden)refresh()});
 setInterval(()=>{if(identity&&!busy&&!document.hidden&&$("password-reset").hidden)refresh()},20000);
 
